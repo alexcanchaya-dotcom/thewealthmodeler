@@ -152,7 +152,7 @@ export const calculatorRegistry: CalculatorSeo[] = [
     name: 'Exit tax on ETFs',
     region: 'ireland',
     description:
-      'Free Irish ETF exit tax calculator. See the final value, gain, exit tax (35% from 2027 or 38% in 2026), 8-year deemed disposal and what is left after tax.',
+      'Free Irish ETF exit tax calculator. See the final value, gain, exit tax (38% in 2026; 35% proposed from 2027 if the Finance (No. 2) Bill 2026 is enacted), 8-year deemed disposal and what is left after tax.',
   },
 ];
 

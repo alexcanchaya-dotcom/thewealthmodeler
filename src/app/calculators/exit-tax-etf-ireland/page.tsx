@@ -36,8 +36,16 @@ const FINANCE_BILL =
   'https://www.gov.ie/en/department-of-finance/press-releases/department-of-finance-publishes-finance-bill-no2-2026/';
 const REVENUE_TDM =
   'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-27/27-04-01.pdf';
-
-const KPMG_LOSSES = 'https://kpmg.com/ie/en/insights/tax/finance-bill-2026/investment-funds-life-assurance.html';
+const REVENUE_EBRIEF_016 =
+  'https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0162026.aspx';
+const FINANCE_ACT_2025_S37 =
+  'https://www.irishstatutebook.ie/eli/2025/act/18/section/37/enacted/en/html';
+const BILL_98 =
+  'https://www.oireachtas.ie/en/bills/bill/2026/98/';
+const BILL_98_COMMITTEE_PDF =
+  'https://data.oireachtas.ie/ie/oireachtas/bill/2026/98/eng/ver_b/b98b26d.pdf';
+const CGT_EXEMPTION =
+  'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/what-is-exempt-from-cgt.aspx';
 
 const fin = (v: number, f = 0) => (Number.isFinite(v) ? v : f);
 const euro = (v: number, digits = 0) => formatCurrency(v, digits, 'EUR');
@@ -107,14 +115,16 @@ export default function ExitTaxEtfIrelandPage() {
                 Tax year of sale or charge
               </label>
               <select id="exit-tax-rate" className="input-base" {...register('ratePercent')}>
-                <option value={String(RATE_FROM_2027)}>2027 onwards — 35%</option>
-                <option value={String(RATE_2026)}>2026 — 38%</option>
+                <option value={String(RATE_FROM_2027)}>2027 onwards — 35% (proposed, not yet law)</option>
+                <option value={String(RATE_2026)}>2026 — 38% (current law)</option>
               </select>
             </div>
           </div>
           <p className="text-xs text-ink-muted">
+            38% is the current legal rate. 35% is proposed in the Finance (No. 2) Bill 2026 and is not law yet.
             Simplified: one growth rate every year, no dividends, fees or other income, and the chosen rate is used for
-            every charge. Losses can&apos;t be offset against other gains.
+            every charge. Losses can&apos;t be offset against other gains. This page gives an estimate, not financial
+            advice.
           </p>
         </div>
 
@@ -159,7 +169,8 @@ export default function ExitTaxEtfIrelandPage() {
               </p>
             )}
             <p className="text-sm text-ink-body">
-              The new Investment Account starts on 1 July 2027 with no deemed disposal.
+              A new Investment Account is proposed from 1 July 2027, with no deemed disposal, if the Finance (No. 2)
+              Bill 2026 is enacted. That start date is not yet fixed in law.
             </p>
             <p className="text-sm text-ink-body">
               <a href={LONGEVITY_LINK_HREF} target="_blank" rel="noreferrer" className="tap-target font-semibold text-primary hover:underline">
@@ -175,18 +186,29 @@ export default function ExitTaxEtfIrelandPage() {
         <p>
           In Ireland, most ETFs that are based in Ireland or another EU country are not taxed like shares. Instead of
           capital gains tax, the profit is taxed under the funds regime, usually called exit tax. You pay it on the gain:
-          what you sell for, minus what you paid. You don&apos;t get the yearly capital gains tax allowance, and
-          you can&apos;t use a loss on an ETF to reduce gains elsewhere (see{' '}
-          <Source href={KPMG_LOSSES}>KPMG on Finance Bill 2026 and investment funds</Source>). A fund that goes down
+          what you sell for, minus what you paid. Exit tax is not CGT, so you don&apos;t get the yearly CGT exemption of
+          €1,270 (see{' '}
+          <Source href={CGT_EXEMPTION}>Revenue on what is exempt from CGT</Source>
+          ), and you can&apos;t use a loss on an ETF to reduce gains elsewhere. Revenue&apos;s Tax and Duty Manual Part
+          27-04-01 (section 4.1.6) says that where a loss arises on a material interest in an offshore fund, no CGT or
+          other loss relief is available (Taxes Consolidation Act 1997, section 747E(3) and (4)). A fund that goes down
           simply means no exit tax on that fund.
         </p>
         <h3 className="text-lg font-semibold text-white">What rate applies?</h3>
         <p>
-          The rate has been 38%. In Budget 2027, the Minister for Finance announced that the rate for investors in Irish
-          and equivalent offshore funds will fall from 38% to 35% from 1 January 2027, and the Finance (No. 2) Bill 2026
-          includes this change, saying the 35% rate will also apply to Irish-domiciled ETFs. The Bill still has to pass
-          the Oireachtas, so check the final law. That is why this calculator lets you pick the tax year: choose 35% if
-          the sale or charge happens from 1 January 2027, or 38% if you sell in 2026.
+          For Irish-resident individuals, the rate on income and gains from Irish-domiciled funds and equivalent offshore
+          funds is 38% for chargeable events on or after 1 January 2026. That was cut from 41% by{' '}
+          <Source href={FINANCE_ACT_2025_S37}>Finance Act 2025, section 37</Source>, and is confirmed in{' '}
+          <Source href={REVENUE_EBRIEF_016}>Revenue eBrief No. 016/26</Source>. The 8-year deemed disposal still applies.
+        </p>
+        <p>
+          The <Source href={BILL_98}>Finance (No. 2) Bill 2026</Source> would cut the rate from 38% to 35% for
+          chargeable events on or after 1 January 2027 (section 34 of the{' '}
+          <Source href={BILL_98_COMMITTEE_PDF}>version as amended in Select Committee</Source>
+          ). The Bill passed the Dáil on 25 November 2026. It is awaiting the Seanad and enactment. It is not law yet, so
+          the 35% rate could still change, or the rate could stay at 38% if the Bill is not enacted. That is why this
+          calculator lets you pick the tax year: choose 35% only as an estimate for a sale or charge from 1 January 2027
+          if the Bill becomes law, or 38% for 2026, and for 2027 if the Bill does not become law.
         </p>
         <h3 className="text-lg font-semibold text-white">The worked example</h3>
         <p>
@@ -219,30 +241,52 @@ export default function ExitTaxEtfIrelandPage() {
           taxed), fund fees, broker costs, buying in more than one go, and the fact that a deemed disposal and a later
           sale could fall in different tax years with different rates. It uses the chosen rate for every charge. It also
           only covers ETFs taxed under the funds regime; some ETFs based outside the EU are taxed differently. Use it to
-          get a feel for the numbers, then check the details with Revenue or a qualified adviser.
+          get a feel for the numbers, then check the details with Revenue. This page gives an estimate, not financial
+          advice.
         </p>
         <h3 className="text-lg font-semibold text-white">The new Investment Account</h3>
         <p>
-          The new Investment Account starts on 1 July 2027 with no deemed disposal. Instead, there is a flat 1% tax on
-          the value above €50,000 each year, with a €12,000 yearly contribution limit, and the provider handles the tax.
+          The Government says a new Investment Account will be available from 1 July 2027, as set out in the{' '}
+          <Source href={BUDGET_SPEECH}>Budget 2027 speech</Source> and the{' '}
+          <Source href={FINANCE_BILL}>Department of Finance press release</Source> on the Bill. The Bill (section 31 of
+          the Select Committee version) would set a flat 1% tax on the average value above €50,000 each year, with a
+          €12,000 yearly contribution limit, and the provider would handle the tax. Existing funds tax, including deemed
+          disposal, would not apply to investments in the account. The Bill is not law yet, and this part would start on
+          a day appointed by the Minister for Finance, so the 1 July 2027 date is not fixed in the Bill itself.
         </p>
         <h3 className="text-lg font-semibold text-white">Sources</h3>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <Source href={BUDGET_SPEECH}>Statement by Minister Harris on Budget 2027 (gov.ie)</Source> — 38% to 35%
-            from 1 January 2027; Investment Account from 1 July 2027.
+            <Source href={FINANCE_ACT_2025_S37}>Finance Act 2025, section 37 (irishstatutebook.ie)</Source> — enacted
+            cut from 41% to 38% for chargeable events on or after 1 January 2026.
+          </li>
+          <li>
+            <Source href={REVENUE_EBRIEF_016}>Revenue eBrief No. 016/26</Source> — confirms the 38% rate from 1 January
+            2026 for Irish and equivalent offshore funds.
+          </li>
+          <li>
+            <Source href={REVENUE_TDM}>Revenue Tax and Duty Manual Part 27-04-01 (PDF)</Source> — current 38% rate, the
+            8-year deemed disposal, credit for tax already paid, and loss treatment in section 4.1.6 (Taxes Consolidation
+            Act 1997, section 747E(3) and (4)).
+          </li>
+          <li>
+            <Source href={BILL_98}>Finance (No. 2) Bill 2026, Bill 98 of 2026 (oireachtas.ie)</Source> — passed the Dáil
+            on 25 November 2026; awaiting Seanad and enactment; not law yet. Section 34 of the{' '}
+            <Source href={BILL_98_COMMITTEE_PDF}>Select Committee version (PDF)</Source> would cut the rate to 35% from 1
+            January 2027. Section 31 would set the Investment Account rules (1%, €50,000, €12,000).
+          </li>
+          <li>
+            <Source href={BUDGET_SPEECH}>Statement by Minister Harris on Budget 2027 (gov.ie)</Source> — proposed 38% to
+            35% from 1 January 2027; Investment Account described as opening on 1 July 2027.
           </li>
           <li>
             <Source href={FINANCE_BILL}>Department of Finance publishes Finance (No. 2) Bill 2026 (gov.ie)</Source> —
-            rate cut to 35%, including Irish-domiciled ETFs.
+            proposed rate cut to 35%, including Irish-domiciled ETFs; Investment Account from 1 July 2027; existing
+            regimes including deemed disposal would not apply to the account.
           </li>
           <li>
-            <Source href={REVENUE_TDM}>Revenue Tax and Duty Manual Part 27-04-01 (PDF)</Source> — current 38% rate,
-            the 8-year deemed disposal and credit for tax already paid.
-          </li>
-          <li>
-            <Source href={KPMG_LOSSES}>KPMG: Finance Bill 2026, investment funds and life assurance</Source> — individual
-            investors can&apos;t use losses on these funds against other income or gains.
+            <Source href={CGT_EXEMPTION}>Revenue: What is exempt from CGT</Source> — yearly CGT exemption of €1,270 for
+            individuals, which does not apply to exit tax.
           </li>
         </ul>
       </section>

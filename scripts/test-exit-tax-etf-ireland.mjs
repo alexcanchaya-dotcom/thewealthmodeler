@@ -49,3 +49,9 @@ test('fall after deemed disposal gives refund note, tax floored at 0', () => {
   assert.equal(r.taxAtSale, 0);
   assert.equal(r.totalTax, 0);
 });
+
+test('published rates match verified figures', () => {
+  assert.equal(m.RATE_2026, 38);
+  assert.equal(m.RATE_FROM_2027, 35);
+  assert.equal(m.DEEMED_DISPOSAL_YEARS, 8);
+});
