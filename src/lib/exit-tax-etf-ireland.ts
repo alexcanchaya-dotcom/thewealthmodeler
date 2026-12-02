@@ -5,6 +5,8 @@
 export const DEFAULT_AMOUNT = 10000;
 export const DEFAULT_GROWTH_PERCENT = 7;
 export const DEFAULT_YEARS = 8;
+// 38% is the enacted rate from 1 Jan 2026 (Finance Act 2025 s.37; Revenue eBrief 016/26).
+// 35% is proposed from 1 Jan 2027 in Finance (No. 2) Bill 2026 s.34 (Select Committee version). Not law yet.
 export const RATE_FROM_2027 = 35;
 export const RATE_2026 = 38;
 export const DEEMED_DISPOSAL_YEARS = 8;
