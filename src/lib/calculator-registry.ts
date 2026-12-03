@@ -6,7 +6,7 @@
 // all derived from this entry. `npm test` (also run before `npm run build`)
 // fails if a calculator folder has no entry here.
 import type { Metadata } from 'next';
-import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { OG_IMAGE, OG_IMAGE_PATH, SITE_NAME, SITE_URL } from '@/lib/site';
 
 // 'ireland' = Irish model (badge "Ireland"); 'us' = US model badge.
 export type CalculatorRegion = 'ireland' | 'us';
@@ -178,6 +178,13 @@ export function calcMetadata(slug: string): Metadata {
       url: path,
       siteName: SITE_NAME,
       type: 'website',
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: calc.description,
+      images: [OG_IMAGE_PATH],
     },
   };
 }
