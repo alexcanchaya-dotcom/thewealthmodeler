@@ -4,7 +4,7 @@ import { Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { OG_IMAGE, OG_IMAGE_PATH, SITE_NAME, SITE_URL } from '@/lib/site';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -20,6 +20,11 @@ export const metadata: Metadata = {
     description: 'Model your financial future with free calculators',
     siteName: SITE_NAME,
     type: 'website',
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [OG_IMAGE_PATH],
   },
 };
 
