@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CookieSettingsButton from '@/components/CookieSettingsButton';
 
 const footerLinks = [
   { name: 'Home', href: '/' },
@@ -38,6 +39,7 @@ export default function Footer() {
               {link.name}
             </Link>
           ))}
+          <CookieSettingsButton />
         </div>
         <div className="whitespace-nowrap text-sm text-ink-muted">© {new Date().getFullYear()} The Wealth Modeler</div>
       </div>
