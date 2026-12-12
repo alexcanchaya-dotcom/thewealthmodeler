@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import Ga4Consent from '@/components/Ga4Consent';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -35,6 +36,8 @@ export default function RootLayout({
         <main className="fade-in mx-auto max-w-6xl px-4 pb-12 pt-10 md:pt-14">{children}</main>
         <Footer />
         <Analytics />
+        {/* GA4 + consent banner. Renders nothing unless NEXT_PUBLIC_GA_MEASUREMENT_ID is set. */}
+        <Ga4Consent />
       </body>
     </html>
   );

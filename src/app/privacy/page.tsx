@@ -50,6 +50,19 @@ export default function PrivacyPage() {
       <p className="mb-4 text-ink-body">
         If you have any questions about this Privacy Policy, please contact us at info@thewealthmodeler.com.
       </p>
+      <h2 className="text-2xl font-semibold mb-4">Google Analytics</h2>
+      <p className="mb-4 text-ink-body">
+        If Google Analytics is enabled on this Site, it stays switched off until you agree. A consent banner asks whether
+        you accept analytics cookies, with equally prominent &quot;Accept analytics&quot; and &quot;Reject analytics&quot; buttons.
+        Google Analytics loads only after you press &quot;Accept analytics&quot;. If you reject, or do not choose, no analytics
+        cookies are set and Google Analytics is not loaded. You can change your choice at any time using the
+        &quot;Cookie settings&quot; link at the bottom of every page. If Google Analytics is not enabled, no banner is shown and
+        no analytics cookies are used. Google Analytics is provided by Google; see{' '}
+        <a href="https://policies.google.com/technologies/partner-sites" className="text-primary hover:underline">
+          How Google uses information from sites or apps that use our services
+        </a>
+        .
+      </p>
     </div>
   );
 }
